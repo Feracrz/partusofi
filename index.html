@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#244c34" />
+  <title>Cumpleaños de Sofía | Fiesta de Botargas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest:#173b2a;
+      --forest-2:#245c3e;
+      --leaf:#5f8f52;
+      --sage:#a9c98b;
+      --cream:#fff8e8;
+      --sand:#e8d1a0;
+      --yellow:#f7c948;
+      --orange:#ed8b3a;
+      --pink:#e69cb2;
+      --white:#ffffff;
+      --dark:#18251d;
+      --shadow:0 18px 45px rgba(16,40,25,.22);
+      --radius:28px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Quicksand',sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,.18), transparent 24%),
+        linear-gradient(180deg,#1d4b34 0%,#386b48 20%,#b9d39f 52%,#fff8e8 100%);
+      color:var(--dark);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.18;
+      background-image:
+        radial-gradient(circle at 20px 20px, #fff 1px, transparent 1.5px),
+        radial-gradient(circle at 70px 80px, #fff 1px, transparent 1.5px);
+      background-size:100px 100px;
+      z-index:0;
+    }
+
+    .screen{
+      min-height:100vh;
+      position:relative;
+      z-index:1;
+    }
+
+    .loader{
+      position:fixed;
+      inset:0;
+      z-index:9999;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      background:
+        linear-gradient(rgba(16,54,35,.45),rgba(13,42,28,.72)),
+        url('fotos/portada.jpeg') center/cover no-repeat,
+        linear-gradient(145deg,#18402d,#6f9c5d);
+      transition:.7s ease;
+    }
+
+    .loader.hide{opacity:0;visibility:hidden;transform:scale(1.04)}
+
+    .start-card{
+      width:min(470px,94vw);
+      text-align:center;
+      background:rgba(255,248,232,.94);
+      border:2px solid rgba(255,255,255,.65);
+      border-radius:36px;
+      box-shadow:0 24px 70px rgba(0,0,0,.35);
+      padding:34px 24px 28px;
+      backdrop-filter:blur(10px);
+    }
+
+    .mascot{font-size:64px;filter:drop-shadow(0 8px 7px rgba(0,0,0,.18));animation:bounce 1.8s infinite}
+    .start-card h1{font-family:'Baloo 2';font-size:clamp(34px,9vw,54px);line-height:.95;color:var(--forest);margin:12px 0}
+    .start-card p{font-weight:700;color:#486451;margin-bottom:20px}
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:52px;
+      padding:14px 22px;
+      border:none;
+      border-radius:999px;
+      font-family:inherit;
+      font-weight:800;
+      font-size:16px;
+      cursor:pointer;
+      text-decoration:none;
+      transition:.25s ease;
+      box-shadow:0 10px 24px rgba(0,0,0,.14);
+    }
+    .btn:hover{transform:translateY(-3px) scale(1.02)}
+    .btn-main{background:linear-gradient(135deg,var(--yellow),var(--orange));color:#3b2a10}
+    .btn-green{background:linear-gradient(135deg,#2e7d4f,#195c38);color:white}
+    .btn-light{background:white;color:var(--forest)}
+
+    .hero{
+      min-height:100svh;
+      padding:76px 20px 48px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      position:relative;
+      color:#fff;
+      background:
+        linear-gradient(180deg,rgba(13,50,31,.4) 0%,rgba(16,56,37,.62) 58%,rgba(24,65,43,.95) 100%),
+        url('fotos/portada.jpg') center/cover no-repeat;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      left:0;right:0;bottom:-2px;height:110px;
+      background:linear-gradient(to bottom,transparent,#b9d39f);
+    }
+
+    .hero-content{position:relative;z-index:2;max-width:760px}
+    .eyebrow{display:inline-block;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.4);padding:8px 15px;border-radius:999px;font-weight:800;letter-spacing:.04em;backdrop-filter:blur(7px)}
+    .hero h1{font-family:'Baloo 2';font-size:clamp(54px,15vw,104px);line-height:.82;margin:18px 0 10px;text-shadow:0 7px 20px rgba(0,0,0,.28)}
+    .hero h1 span{color:#ffd85e}
+    .hero .subtitle{font-size:clamp(20px,5vw,30px);font-weight:700;margin-bottom:26px}
+    .hero-mini{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:25px}
+    .pill{padding:10px 15px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);border-radius:999px;font-weight:700;backdrop-filter:blur(7px)}
+
+    section{padding:74px 18px;position:relative;z-index:2}
+    .container{width:min(1050px,100%);margin:auto}
+    .section-title{text-align:center;margin-bottom:34px}
+    .section-title small{font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:#3d704c}
+    .section-title h2{font-family:'Baloo 2';font-size:clamp(34px,8vw,56px);line-height:1;color:var(--forest);margin-top:8px}
+    .section-title p{max-width:660px;margin:10px auto 0;color:#4f6556;font-weight:600}
+
+    .countdown-section{padding-top:30px;background:linear-gradient(180deg,#b9d39f,#dbe8c8)}
+    .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:760px;margin:0 auto}
+    .time-box{background:rgba(255,255,255,.87);border-radius:22px;padding:22px 8px;text-align:center;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.8)}
+    .time-box strong{display:block;font-family:'Baloo 2';font-size:clamp(32px,8vw,54px);line-height:1;color:var(--forest)}
+    .time-box span{font-weight:800;font-size:13px;text-transform:uppercase;color:#69806f}
+
+    .details-section{background:#dbe8c8}
+    .details-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .detail-card{background:var(--cream);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.75)}
+    .detail-card .icon{font-size:38px;margin-bottom:10px}
+    .detail-card h3{font-family:'Baloo 2';font-size:26px;color:var(--forest);line-height:1.1;margin-bottom:8px}
+    .detail-card p{font-weight:650;line-height:1.55;color:#4a5e50}
+    .detail-card strong{color:#254c35}
+
+    .important{background:linear-gradient(135deg,#1d5437,#3f7b50);color:#fff;overflow:hidden;position:relative}
+    .important .container{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+    .important h2{font-family:'Baloo 2';font-size:clamp(38px,8vw,66px);line-height:.95;margin-bottom:16px}
+    .important p{font-size:18px;font-weight:650;line-height:1.65;color:#edf7e9}
+    .botarga-big{font-size:min(30vw,190px);text-align:center;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 18px 18px rgba(0,0,0,.2))}
+
+    .gallery-section{background:var(--cream)}
+    .gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    .photo{aspect-ratio:1/1.2;border-radius:22px;overflow:hidden;box-shadow:0 12px 30px rgba(39,69,48,.17);position:relative;background:#d7e4cf;cursor:pointer}
+    .photo:nth-child(2n){transform:translateY(12px)}
+    .photo img{width:100%;height:100%;object-fit:cover;transition:.4s ease}
+    .photo:hover img{transform:scale(1.08)}
+    .photo::after{content:"📸";position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.86);border-radius:50%;padding:5px;font-size:13px}
+
+    .location-section{background:linear-gradient(180deg,#fff8e8,#e8d9b2)}
+    .map-card{background:white;border-radius:32px;overflow:hidden;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr}
+    .map-visual{min-height:340px;background:linear-gradient(rgba(27,73,47,.34),rgba(23,62,40,.55)),url('fotos/foto10.jpg') center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#fff;font-size:90px}
+    .map-info{padding:34px;display:flex;flex-direction:column;justify-content:center}
+    .map-info h3{font-family:'Baloo 2';font-size:36px;color:var(--forest);line-height:1}
+    .map-info p{margin:12px 0 22px;line-height:1.6;color:#56675b;font-weight:650}
+
+    .confirm-section{text-align:center;background:linear-gradient(145deg,#efc77e,#f5dfae)}
+    .confirm-card{max-width:760px;margin:auto;background:rgba(255,255,255,.82);padding:40px 24px;border-radius:34px;box-shadow:var(--shadow)}
+    .confirm-card h2{font-family:'Baloo 2';font-size:clamp(38px,9vw,62px);color:var(--forest);line-height:.95}
+    .confirm-card p{font-weight:650;color:#55655a;margin:14px auto 24px;max-width:540px;line-height:1.6}
+
+    footer{text-align:center;background:#153d29;color:#e8f3e4;padding:30px 18px;font-weight:600}
+
+    .music-btn{position:fixed;right:16px;bottom:16px;width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.8);background:#214f35;color:#fff;z-index:100;box-shadow:0 8px 22px rgba(0,0,0,.25);font-size:22px;cursor:pointer;display:none}
+    .music-btn.show{display:block}
+    .music-btn.playing{animation:pulse 1.8s infinite}
+
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:5000;display:none;align-items:center;justify-content:center;padding:20px}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:min(900px,95vw);max-height:88vh;border-radius:20px;box-shadow:0 20px 70px rgba(0,0,0,.45)}
+    .lightbox button{position:absolute;top:18px;right:18px;border:none;background:white;width:44px;height:44px;border-radius:50%;font-size:24px;cursor:pointer}
+
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(3deg)}}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.4)}50%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+
+    @media(max-width:760px){
+      .hero{min-height:96svh;padding-top:60px}
+      .countdown{grid-template-columns:repeat(2,1fr)}
+      .details-grid{grid-template-columns:1fr}
+      .important .container{grid-template-columns:1fr;text-align:center}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .gallery .photo:nth-child(2n){transform:none}
+      .map-card{grid-template-columns:1fr}
+      .map-visual{min-height:250px}
+    }
+  </style>
+</head>
+<body>
+  <div class="loader" id="loader">
+    <div class="start-card">
+      <div class="mascot">🐻🌲</div>
+      <p>¡Prepárate para una aventura en el bosque!</p>
+      <h1>Fiesta de Botargas</h1>
+      <p>Celebramos el cumpleaños de <strong>Sofía Campos</strong></p>
+      <button class="btn btn-main" id="startBtn">🎉 Abrir invitación</button>
+    </div>
+  </div>
+
+  <button class="music-btn" id="musicBtn" aria-label="Activar o pausar música">♫</button>
+  <audio id="music" loop preload="auto">
+    <source src="audio/cancion.mp3" type="audio/mpeg">
+  </audio>
+
+  <main class="screen">
+    <header class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">🌲 DOMINGO 13 DE SEPTIEMBRE · 11:00 A.M.</div>
+        <h1>Cumple de<br><span>Sofía</span></h1>
+        <div class="subtitle">🐼 Fiesta de botargas en el bosque 🐰</div>
+        <a href="#detalles" class="btn btn-main">Ver la aventura ↓</a>
+        <div class="hero-mini">
+          <div class="pill">📍 Valle de los Enamorados</div>
+          <div class="pill">👟 Zapatos cómodos</div>
+          <div class="pill">🧸 Botarga indispensable</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="countdown-section">
+      <div class="container">
+        <div class="section-title">
+          <small>Cuenta regresiva</small>
+          <h2>¡Cada vez falta menos!</h2>
+          <p id="countdownMessage">Nos vemos en el bosque para celebrar juntos.</p>
+        </div>
+        <div class="countdown" id="countdown">
+          <div class="time-box"><strong id="days">00</strong><span>Días</span></div>
+          <div class="time-box"><strong id="hours">00</strong><span>Horas</span></div>
+          <div class="time-box"><strong id="minutes">00</strong><span>Minutos</span></div>
+          <div class="time-box"><strong id="seconds">00</strong><span>Segundos</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="details-section" id="detalles">
+      <div class="container">
+        <div class="section-title">
+          <small>Todo lo que necesitas saber</small>
+          <h2>La misión del día</h2>
+          <p>Ven preparado para caminar, reír, compartir y pasar un día diferente rodeados de naturaleza.</p>
+        </div>
+        <div class="details-grid">
+          <article class="detail-card">
+            <div class="icon">📅</div>
+            <h3>Fecha y hora</h3>
+            <p><strong>Domingo 13 de septiembre de 2026</strong><br>Nos encontramos a las <strong>11:00 a.m.</strong></p>
+          </article>
+          <article class="detail-card">
+            <div class="icon">📍</div>
+            <h3>Lugar</h3>
+            <p><strong>Valle de los Enamorados, Hidalgo</strong><br>Una celebración al aire libre, en medio del bosque.</p>
+          </article>
+          <article class="detail-card">
+            <div class="icon">🎟️</div>
+            <h3>Entrada</h3>
+            <p>Costo aproximado de acceso: <strong>$10 a $50 pesos</strong>. Te sugerimos llevar efectivo.</p>
+          </article>
+          <article class="detail-card">
+            <div class="icon">🥤</div>
+            <h3>Para compartir</h3>
+            <p>Lleva <strong>tu bebida de elección</strong> y, si gustas, algo rico para compartir con todos.</p>
+          </article>
+          <article class="detail-card">
+            <div class="icon">👟</div>
+            <h3>Muy importante</h3>
+            <p>Usa <strong>zapatos cómodos</strong>. Estaremos en un entorno natural y queremos que disfrutes el paseo.</p>
+          </article>
+          <article class="detail-card">
+            <div class="icon">🧸</div>
+            <h3>Código de vestimenta</h3>
+            <p><strong>¡Llevar botarga es indispensable!</strong><br>Entre más divertida, mejor.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="important">
+      <div class="container">
+        <div>
+          <h2>Sin botarga…<br>¡no hay aventura! 😜</h2>
+          <p>Este cumpleaños será diferente: queremos llenar el bosque de personajes, risas y fotos inolvidables. Ponte tu botarga favorita y ven listo para divertirte.</p>
+        </div>
+        <div class="botarga-big">🦊</div>
+      </div>
+    </section>
+
+    <section class="gallery-section">
+      <div class="container">
+        <div class="section-title">
+          <small>Nuestros momentos</small>
+          <h2>Galería de Sofía</h2>
+          <p>Aquí puedes colocar las 10 fotos que quieras. Solo cambia los archivos de la carpeta <strong>fotos</strong>.</p>
+        </div>
+        <div class="gallery" id="gallery">
+          <div class="photo"><img src="fotos/foto1.jpeg" alt="Foto 1 de Sofía"></div>
+          <div class="photo"><img src="fotos/foto2.jpeg" alt="Foto 2 de Sofía"></div>
+          <div class="photo"><img src="fotos/foto3.jpeg" alt="Foto 3 de Sofía"></div>
+          <div class="photo"><img src="fotos/foto4.jpeg" alt="Foto 4 de Sofía"></div>
+          <div class="photo"><img src="fotos/foto5.jpeg" alt="Foto 5 de Sofía"></div>
+          <div class="photo"><img src="fotos/foto6.jpeg" alt="Foto 6 de Sofía"></div>
+          <div class="photo"><img src="fotos/foto7.jpeg" alt="Foto 7 de Sofía"></div>
+          <div class="photo"><img src="fotos/foto8.jpeg" alt="Foto 8 de Sofía"></div>
+          <div class="photo"><img src="fotos/foto9.jpeg" alt="Foto 9 de Sofía"></div>
+          <div class="photo"><img src="fotos/foto10.jpeg" alt="Foto 10 de Sofía"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="location-section">
+      <div class="container">
+        <div class="section-title">
+          <small>Cómo llegar</small>
+          <h2>Nos vemos en el bosque</h2>
+        </div>
+        <div class="map-card">
+          <div class="map-visual">🌲📍🌲</div>
+          <div class="map-info">
+            <h3>Valle de los Enamorados</h3>
+            <p>Abre la ubicación directamente en Google Maps para revisar la ruta y llegar con calma.</p>
+            <a class="btn btn-green" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/place/Valle+de+los+Enamorados,+Hidalgo/@20.1902463,-98.7073414,17z/data=!3m1!4b1!4m6!3m5!1s0x85d10919751e43bf:0x36690f65c9dc8d26!8m2!3d20.1902463!4d-98.7073414!16s%2Fg%2F11dxqjpng3?entry=ttu&g_ep=EgoyMDI2MDgyMy4wIKXMDSoASAFQAw%3D%3D">📍 Abrir ubicación</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="confirm-section">
+      <div class="container">
+        <div class="confirm-card">
+          <div style="font-size:54px">🎉🧸🎂</div>
+          <h2>¿Vienes a celebrar con Sofía?</h2>
+          <p>Confirma tu asistencia por WhatsApp. El mensaje ya está preparado, solo toca el botón y envíalo.</p>
+          <a class="btn btn-green" target="_blank" rel="noopener noreferrer" href="https://wa.me/527711950956?text=Hola%20%F0%9F%8C%B2%F0%9F%A7%B8%20Confirmo%20mi%20asistencia%20al%20cumplea%C3%B1os%20de%20Sof%C3%ADa%20Campos%20el%20domingo%2013%20de%20septiembre.%20%C2%A1Nos%20vemos%20en%20la%20fiesta%20de%20botargas!">💬 Confirmar asistencia</a>
+          <p style="margin-bottom:0;margin-top:17px"><strong>771 195 0956</strong></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Hecho con 🌿 para el cumpleaños de Sofía Campos · ¡Nos vemos en el bosque!
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button id="closeLightbox">×</button>
+    <img id="lightboxImage" src="" alt="Foto ampliada">
+  </div>
+
+  <script>
+    const loader = document.getElementById('loader');
+    const startBtn = document.getElementById('startBtn');
+    const music = document.getElementById('music');
+    const musicBtn = document.getElementById('musicBtn');
+
+    startBtn.addEventListener('click', async () => {
+      loader.classList.add('hide');
+      musicBtn.classList.add('show');
+      try {
+        await music.play();
+        musicBtn.classList.add('playing');
+        musicBtn.textContent = '♫';
+      } catch (e) {
+        musicBtn.textContent = '▶';
+      }
+    });
+
+    musicBtn.addEventListener('click', async () => {
+      if (music.paused) {
+        try {
+          await music.play();
+          musicBtn.classList.add('playing');
+          musicBtn.textContent = '♫';
+        } catch(e) {}
+      } else {
+        music.pause();
+        musicBtn.classList.remove('playing');
+        musicBtn.textContent = '▶';
+      }
+    });
+
+    // Fecha del evento: domingo 13 de septiembre de 2026, 11:00 a.m. (hora de México centro)
+    const eventDate = new Date('2026-09-13T11:00:00-06:00').getTime();
+
+    const twoDigits = n => String(Math.max(0,n)).padStart(2,'0');
+
+    function updateCountdown(){
+      const now = Date.now();
+      const distance = eventDate - now;
+      const message = document.getElementById('countdownMessage');
+
+      if(distance <= 0){
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        message.textContent = '🎉 ¡Hoy es el gran día! Nos vemos a las 11:00 a.m.';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000*60*60*24));
+      const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+      const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+      const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+      document.getElementById('days').textContent = twoDigits(days);
+      document.getElementById('hours').textContent = twoDigits(hours);
+      document.getElementById('minutes').textContent = twoDigits(minutes);
+      document.getElementById('seconds').textContent = twoDigits(seconds);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown,1000);
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    document.querySelectorAll('.photo img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImage.src = img.src;
+        lightboxImage.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+      img.addEventListener('error', () => {
+        img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720">
+            <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9d39f"/><stop offset="1" stop-color="#f5dfae"/></linearGradient></defs>
+            <rect width="600" height="720" fill="url(#g)"/>
+            <text x="300" y="325" text-anchor="middle" font-size="82">🌲📸🌲</text>
+            <text x="300" y="410" text-anchor="middle" font-family="Arial" font-size="28" fill="#234c34">Agrega tu foto aquí</text>
+          </svg>`);
+      });
+    });
+
+    document.getElementById('closeLightbox').addEventListener('click',()=>lightbox.classList.remove('open'));
+    lightbox.addEventListener('click',e=>{if(e.target===lightbox) lightbox.classList.remove('open')});
+  </script>
+</body>
+</html>
